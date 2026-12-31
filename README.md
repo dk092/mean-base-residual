@@ -30,6 +30,8 @@ $$\boxed{\ \bar x = A + \frac{\sum_{i=1}^{n} e_i}{n}\ },\qquad e_i = x_i - A$$
 2. **"余数补偿"只在定点整数机上成立**——那是商被截断后的跨批进位账本，不是算式的第三项。
 3. **平均没有"切细"这个自由度**——收敛只属于差商逼近导数，别借给平均数。
 
+> **实验性探索：** [`experiments/apre/`](experiments/apre/README.md) 存放独立的 APRE 块级主补编码仿真。它不是 BRM 主干，也不是 BRM 恒等式的新推论；其中的 \(2/3\) 是积分面积的比例借用，不是“平均数切细后收敛”。
+
 ---
 
 ## 目录
@@ -80,6 +82,12 @@ $$\boxed{\ \bar x = A + \frac{\sum_{i=1}^{n} e_i}{n}\ },\qquad e_i = x_i - A$$
 | `brm/demo.py` | 一次跑完全部演示 |
 | `brm/tests/test_core.py` | 14 条断言，把文档里的每个主张钉成测试 |
 
+### 实验性探索
+
+| 目录 | 讲什么 |
+|---|---|
+| [`experiments/apre/`](experiments/apre/README.md) | APRE 块级主补编码的原始文档存档、Python 仿真、Notebook 与 HTML 率失真报告；独立于 `brm/`，结论按“工程实验”而非 BRM 恒等式阅读 |
+
 ---
 
 ## 快速开始
@@ -87,6 +95,9 @@ $$\boxed{\ \bar x = A + \frac{\sum_{i=1}^{n} e_i}{n}\ },\qquad e_i = x_i - A$$
 ```bash
 python brm/demo.py            # 六段演示：恒等 / 十六进制 / 定点 / 差商 / 账本 / 耗时
 python brm/tests/test_core.py # 14 条断言全绿
+
+# 可选：APRE 独立仿真（不影响 BRM 代码与测试）
+python experiments/apre/run_report.py
 ```
 
 ```python
